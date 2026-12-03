@@ -2,12 +2,26 @@
 
 読書記録アプリ。ISBN か書名で本を探し、星（1〜5）・感想・写真でレビューを書いて共有する。ほかの人のレビューには「参考になった」とコメントで反応でき、気になる人をフォローできる。本ごとに「読みたい」「読書中」「読了」を付けて本棚として見られる。
 
+![タイムライン。フォローした人のレビューが、本の表紙・星・感想・写真とともに並ぶ](docs/images/timeline.png)
+
 - 何を作るか：[要件定義書](docs/requirements/requirements.md)
 - 文書の一覧：[docs/README.md](docs/README.md)
 - 作る順番と進み具合：[開発計画書](docs/development-plan.md)
 - 開発ルール：[CONTRIBUTING.md](CONTRIBUTING.md)
 
 いまは API サーバーと画面の土台、ユーザー登録・ログイン、書籍検索と本の取り込み、レビュー、タイムライン、レビューの写真、読書ステータスと本棚の API、参考になった、コメント、フォロー、プロフィール、退会（開発計画書 1-1〜1-12）と、画面を通したテスト（2-1）、性能テスト（2-2）、公開先の API のイメージ（`backend/Dockerfile`）と環境を作る Terraform（`deploy/terraform/`。2-3）、反映・起動・停止のスクリプト（`deploy/`。2-4）まで作り、文書と実装を突き合わせました（2-5）。手順は下の「公開環境」にあります。
+
+## 画面
+
+本を探す → レビューを書く → ほかの人のレビューにコメントする、の操作（約 25 秒。[MP4](docs/images/demo.mp4)）：
+
+![操作の動画。「図書館」で本を探して 1 冊を開き、星 5 つと感想でレビューを書き、タイムラインからほかの人のレビューにコメントする](docs/images/demo.gif)
+
+| 本のページ | 本棚 | スマートフォン（幅 375px） |
+| --- | --- | --- |
+| ![本のページ。表紙・平均の星・紹介文・読書ステータスのボタンと、レビューの一覧](docs/images/book.png) | ![プロフィールの本棚。読了の 3 冊が表紙で並ぶ](docs/images/bookshelf.png) | <img src="docs/images/timeline-mobile.png" alt="スマートフォンの幅のタイムライン" width="240"> |
+
+画像は、架空のサンプルのユーザー（ID が `demo_` で始まる）・架空の本と、SVG で描いた表紙・写真で撮っています。「起動する」の 3 つを起動し、S3 の開発用バケットの鍵と ffmpeg（動画を GIF・MP4 にする）を用意して、`frontend` で `npm run screenshots` を実行すると、同じデータを入れ直して `docs/images/` に撮り直します（[frontend/screenshots/](frontend/screenshots/)）。本と検索の結果は DB に入れるので、Google Books API は呼びません。テストではないので CI では動かしません。
 
 ## 起動方法
 

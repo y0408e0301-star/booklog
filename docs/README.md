@@ -36,6 +36,7 @@ docs/
 │   ├── requirement-coverage.md        … 要件 ID とテストの対応表（スクリプトで作る。手で直さない）
 │   ├── performance-test-report.md     … 性能テスト報告書
 │   └── acceptance-report.md           … 検収書
+├── images/                            … README のスクリーンショットと動画（frontend で npm run screenshots）
 ├── tech-stack.md                      … 技術スタック定義書
 └── development-plan.md                … 開発計画書（作る順番と進み具合）
 ```
